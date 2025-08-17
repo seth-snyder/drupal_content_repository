@@ -1,0 +1,11 @@
+{% set component_path = theme_name ~ ':' ~ sdc_name %}
+
+{# Prepare context with props and slots #}
+{% set component_context = props %}
+{% if slots %}
+  {% for slot_key, slot_value in slots %}
+    {% set component_context = component_context|merge({('slot_' ~ slot_key): slot_value}) %}
+  {% endfor %}
+{% endif %}
+
+{% include component_path with component_context only %}

@@ -1,0 +1,7 @@
+name: Drupal Content Repository
+type: module
+description: 'Provides endpoints for accessing and rendering Drupal content entities and SDCs.'
+package: Custom
+core_version_requirement: ^11
+dependencies:
+  - twig_tweak:twig_tweak

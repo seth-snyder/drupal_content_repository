@@ -1,0 +1,6 @@
+drupal_content_repository.settings:
+  title: 'Drupal Content Repository'
+  description: 'Configure settings for the Drupal Content Repository module.'
+  route_name: drupal_content_repository.settings
+  parent: system.admin_config_content
+  weight: 10

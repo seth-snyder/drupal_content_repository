@@ -1,0 +1,58 @@
+<?php
+
+/**
+ * @file
+ * Drupal Content Repository module.
+ */
+
+/**
+ * Implements hook_theme().
+ */
+function drupal_content_repository_theme() {
+  $path = \Drupal::service('extension.list.module')->getPath('drupal_content_repository');
+
+  return [
+    'drupal_content_repository_entity' => [
+      'variables' => [
+        'entity_type' => NULL,
+        'id' => NULL,
+        'view_mode' => NULL,
+        'language' => NULL,
+        'check_access' => TRUE,
+        'error_message' => NULL,
+        'error_class' => 'entity-unavailable',
+      ],
+      'template' => 'drupal-content-repository-entity',
+    ],
+    'drupal_content_repository_sdc' => [
+      'variables' => [
+        'theme_name' => NULL,
+        'sdc_name' => NULL,
+        'props' => [],
+        'slots' => [],
+      ],
+      'template' => 'drupal-content-repository-sdc',
+    ],
+    'page__drupal_content_repository' => [
+      'base hook' => 'page',
+      'template' => 'page--drupal-content-repository',
+      'path' => $path . '/templates',
+    ],
+  ];
+}
+
+/**
+ * Implements hook_theme_suggestions_HOOK().
+ */
+function drupal_content_repository_theme_suggestions_page(array $variables) {
+  $suggestions = [];
+  $route_match = \Drupal::routeMatch();
+  $route_name = $route_match->getRouteName();
+
+  if ($route_name === 'drupal_content_repository.entity' || $route_name === 'drupal_content_repository.sdc') {
+    $suggestions[] = 'page__drupal_content_repository';
+  }
+  
+  return $suggestions;
+}
+

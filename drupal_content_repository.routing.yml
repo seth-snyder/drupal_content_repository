@@ -1,0 +1,42 @@
+drupal_content_repository.entity:
+  path: '/repository/{entity_type}/{id}/{view_mode}/{language}/{check_access}'
+  defaults:
+    _controller: '\Drupal\drupal_content_repository\Controller\DrupalContentRepositoryController::renderEntity'
+    view_mode: ''
+    language: ''
+    check_access: 'true'
+  requirements:
+    _access: 'TRUE'
+  options:
+    parameters:
+      entity_type:
+        type: string
+      id:
+        type: string
+      view_mode:
+        type: string
+      language:
+        type: string
+      check_access:
+        type: string
+
+drupal_content_repository.sdc:
+  path: '/sdc/{theme}/{sdc_name}'
+  defaults:
+    _controller: '\Drupal\drupal_content_repository\Controller\DrupalContentRepositorySdcController::renderSdc'
+  requirements:
+    _access: 'TRUE'
+  options:
+    parameters:
+      theme:
+        type: string
+      sdc_name:
+        type: string
+
+drupal_content_repository.settings:
+  path: '/admin/config/content/drupal-content-repository'
+  defaults:
+    _form: '\Drupal\drupal_content_repository\Form\DrupalContentRepositoryConfigForm'
+    _title: 'Drupal Content Repository Settings'
+  requirements:
+    _permission: 'administer site configuration'

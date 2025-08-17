@@ -1,0 +1,53 @@
+{# Enhanced version with proper asset loading #}
+{% set page_top = drupal_region('page_top') %}
+{% set page_bottom = drupal_region('page_bottom') %}
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ entity_type|capitalize }} {{ id }}</title>
+  {# Include drupal core libraries for proper styling/js #}
+  {% if rendered_entity %}
+    {{ attach_library('core/drupal') }}
+    {{ attach_library('core/normalize') }}
+  {% endif %}
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+    }
+    .entity-unavailable, .user-unavailable {
+      padding: 20px;
+      color: #666;
+      font-family: Arial, sans-serif;
+    }
+  </style>
+</head>
+<body>
+  {{ page_top }}
+  {% if error_message %}
+    <div class="{{ error_class }}">{{ error_message }}</div>
+  {% else %}
+    {% set rendered_entity = drupal_entity(entity_type, id, view_mode, language, check_access) %}
+    {% if rendered_entity %}
+      {{ rendered_entity }}
+    {% else %}
+      <div class="entity-unavailable">
+        {% if entity_type == 'node' %}
+          Node not found.
+        {% elseif entity_type == 'block' %}
+          Block not found.
+        {% elseif entity_type == 'media' %}
+          Media not found.
+        {% elseif entity_type == 'paragraph' %}
+          Paragraph not found.
+        {% else %}
+          {{ entity_type|capitalize }} not found.
+        {% endif %}
+      </div>
+    {% endif %}
+  {% endif %}
+  {{ page_bottom }}
+</body>
+</html>

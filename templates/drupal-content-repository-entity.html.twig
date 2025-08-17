@@ -1,0 +1,13 @@
+{# drupal-content-repository-entity.html.twig #}
+{% if error_message %}
+  <div class="{{ error_class }}">{{ error_message }}</div>
+{% else %}
+  {% set rendered_entity = drupal_entity(entity_type, id, view_mode, language, check_access) %}
+  {% if rendered_entity %}
+    {{ rendered_entity }}
+  {% else %}
+    <div class="entity-unavailable">
+      {{ entity_type|capitalize }} not found.
+    </div>
+  {% endif %}
+{% endif %}

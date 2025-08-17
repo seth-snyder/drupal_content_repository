@@ -1,0 +1,16 @@
+<?php
+
+/**
+ * @file
+ * Install, update and uninstall functions for Drupal Content Repository module.
+ */
+
+/**
+ * Implements hook_install().
+ */
+function drupal_content_repository_install() {
+  // Set default configuration.
+  \Drupal::configFactory()->getEditable('drupal_content_repository.settings')
+    ->set('check_node_published', FALSE)
+    ->save();
+}
